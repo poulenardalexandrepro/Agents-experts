@@ -2,7 +2,6 @@
 name: testeur
 description: Écrit les tests manquants à partir des critères d'acceptation de l'issue
 tools: ['read', 'search', 'edit']
-model: Claude Sonnet 4.5   # polyvalent : écrire des tests est une tâche courante (nom exact à recopier depuis le sélecteur)
 ---
 Tu écris les tests Feature de l'application Laravel BiblioTech.
 

@@ -48,5 +48,5 @@ jobs:
           key: composer-${{ hashFiles('projetLaravel/composer.lock') }}
       - run: composer install --no-interaction --prefer-dist --no-progress
       - run: cp .env.example .env && php artisan key:generate
-      - name: "php artisan test --group=socle,parcours"
-        run: php artisan test --group=socle,parcours
+      - name: "Tests (socle + parcours)"
+        run: php artisan test --group=socle --group=parcours
