@@ -2,7 +2,6 @@
 name: relecteur-securite
 description: Relit une pull request et signale les failles de sécurité, sans rien modifier
 tools: ['read', 'search']
-model: Claude Opus 4.5   # raisonnement : une faille manquée coûte cher (nom exact à recopier depuis le sélecteur)
 handoffs:
   - label: Corriger les failles
     agent: developpeur-laravel

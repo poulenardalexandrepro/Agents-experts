@@ -75,6 +75,6 @@ A retenir :
 - Orchestre, drige ou valide c'est le rôle de l'**humain**.
 
 #### Session 02 : 
-Date : *18/11/2026* 
+Date : *18/11/2026*   
 A retenir :
-- Les sept agents experts avec les agents, étapes, il fait, il ne fait pas, outils, modèles
+- Les sept agents experts avec les **agents, étapes, il fait, il ne fait pas, outils, modèles**.
