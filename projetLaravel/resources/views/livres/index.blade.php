@@ -13,9 +13,14 @@
                 {{ $stats['totalCategories'] }} catégories
             </p>
         </div>
-        <a href="{{ route('livres.search') }}" class="btn btn-outline-primary">
-            <i class="fas fa-search"></i> Rechercher
-        </a>
+        <div class="d-flex gap-2">
+            <a href="{{ route('livres.export') }}" class="btn btn-outline-primary">
+                <i class="fas fa-download"></i> Exporter en CSV
+            </a>
+            <a href="{{ route('livres.search') }}" class="btn btn-outline-primary">
+                <i class="fas fa-search"></i> Rechercher
+            </a>
+        </div>
     </div>
 
     <div class="row">

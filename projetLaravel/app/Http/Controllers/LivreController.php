@@ -6,6 +6,7 @@ use App\Models\Categorie;
 use App\Models\Livre;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class LivreController extends Controller
 {
@@ -25,6 +26,30 @@ class LivreController extends Controller
                 'totalCategories' => Categorie::actives()->count(),
             ],
         ]);
+    }
+
+    /**
+     * Télécharge le catalogue au format CSV.
+     */
+    public function export(): StreamedResponse
+    {
+        return response()->streamDownload(function (): void {
+            $flux = fopen('php://output', 'w');
+
+            fputcsv($flux, ['titre', 'auteur', 'annee', 'categorie', 'disponibilite'], ',', '"', '');
+
+            Livre::with('categorie')->orderBy('titre')->get()->each(function (Livre $livre) use ($flux): void {
+                fputcsv($flux, [
+                    $livre->titre,
+                    $livre->auteur,
+                    $livre->annee,
+                    $livre->categorie?->nom,
+                    $livre->disponible ? 'Disponible' : 'Emprunté',
+                ], ',', '"', '');
+            });
+
+            fclose($flux);
+        }, 'catalogue.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
     /**
